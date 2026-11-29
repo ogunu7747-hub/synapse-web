@@ -176,3 +176,11 @@ previous deployment within about 60 s. Users only ever see the healthy build:
 the drill fails the probes, not the app. Afterwards, check the job summary and
 the Vercel Deployments page, which should show the rollback with its
 description.
+
+## Controller flags
+
+The controller accepts only the flags documented in its `--help` output: `run --canary <dpl_id> [--drill]`, `rollback [--reason "..."] [--to <dpl_id>]`, `promote`, and `status`. There is no separate promotion flag; use `promote` to skip remaining stages.
+
+### Migration
+
+Older runbooks referenced a `--promotion` flag that the controller no longer reads. Use `promote` instead.
